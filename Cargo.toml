@@ -1,0 +1,29 @@
+[package]
+name = "mossterm"
+version = "0.1.0"
+edition = "2021"
+description = "A cozy terminal emulator where pixel-art critters live, react to your commands and grow alongside you."
+license = "MIT"
+repository = "https://github.com/JuanBona/Mossterm"
+readme = "README.md"
+keywords = ["terminal", "pixel-art", "emulator"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+# Ventana y eventos del sistema operativo
+winit = "0.30"
+# Framebuffer por CPU: dibujamos píxel por píxel (ideal para pixel art)
+softbuffer = "0.4"
+# Parser de secuencias de escape + grilla de la terminal (el núcleo de Alacritty)
+alacritty_terminal = "0.26"
+# Lanzar la shell en una pseudo-terminal (Linux, macOS y Windows)
+portable-pty = "0.9"
+# Fuente bitmap 8x8
+font8x8 = "0.3"
+# Errores y logs
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+lto = "thin"
